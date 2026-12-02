@@ -9,6 +9,19 @@ enough to close an item. User game data and saves remain outside Git. The
 approved `docs/readme/` gameplay captures are documentation images only; they
 do not contain a disc image, extracted asset, save, or playable archive.
 
+## Known limitations
+
+- This is an experimental source port, not a finished commercial product.
+- Broader physical-device lifecycle, long-session stability, audio-route
+  behavior, keyboard transitions, physical controller sleep/reconnect/mapping,
+  and scene coverage remain acceptance gates.
+- A reported repeated-action symptom is not reproduced in the corrected
+  Simulator traces; broader short-tap coverage across doors, dialogue, and
+  inventory actions remains useful regression testing.
+- Interiors, broader outdoor comparison, complete editor coverage, compressed
+  game-data formats, NES-furniture runtime output, and full sanitizer gameplay
+  coverage remain open.
+
 ## Data-safety boundary
 
 - The first physical-iPad town is the canonical personal save on virtual memory

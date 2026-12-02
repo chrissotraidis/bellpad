@@ -6,6 +6,37 @@ Current phase: public source release and cross-machine test handoff. Simulator/d
 
 Near-term finish order is deliberately narrow: representative train/station Metal rendering, populated inventory rendering, isolated Dolphin GCI-folder interchange, real Files exports, strict raw-image size/hash validation, and deterministic audio-session recovery now pass. Remaining work is (1) broader scene and lifecycle hardening, (2) compressed-image/editor/NES runtime gaps, and (3) physical-device lifecycle, real audio-route, memory, signing, and performance checks on hardware. The SDL UIKit startup warning is tracked but is not allowed to displace functional work unless it produces a visible failure. Basic button wiring and gear-menu behavior are converged; broad activity-by-activity control replay is release acceptance, not ongoing implementation.
 
+## Release status
+
+| Option | Status | What it means |
+|---|---|---|
+| Apple Silicon macOS | **Playable baseline** | The native `Bellpad.app` reaches a generated town, creates/reloads a Dolphin-compatible GCI save, and has desktop rendering/input evidence. |
+| iPhone and iPad Simulator | **Current development target** | Files import, retained game data, Metal rendering, touch input, native name entry, save import/export, and relaunch have evidence on sequential Simulator runs. |
+| ARM64 iPhone/iPad device build | **Physical iPad validated** | Local version 0.1.0 build 6 was signed and installed in place; on-device logs confirm retained-image validation and save preparation at startup. Preview 3 provides this same audited build 6. Game data, saves, controller settings, and touch preferences were byte-identical after readback. Physical controller scenarios remain acceptance gates. |
+| Make your own with PadMint | **Available (0.2.5)** | See [Get BellPad](../README.md#get-bellpad). Releases hold the recipe only. PadMint builds iPhone/iPad and, from 0.5.5, Mac copies on an Apple Silicon Mac. Without a Mac, PadMint can build the iPhone/iPad app on [GitHub's free Mac](https://github.com/chrissotraidis/padmint#no-mac-build-on-githubs-mac). |
+| App Store / TestFlight | **Not available** | BellPad is not store-distributed. |
+
+The source-release workflow verifies the clean-room and reproducibility gates
+on Apple ARM64. It is not a substitute for hands-on hardware gameplay,
+long-session stability, or every game activity. The player-visible defect
+register and outstanding device checks live in [TECH_DEBT.md](TECH_DEBT.md).
+
+The 0.2.5 release adds support for iPad TV orientations.
+
+## What works today
+
+| Area | Current evidence |
+|---|---|
+| Native core | 64-bit Apple Silicon macOS core and the complete Aurora/SDL3/Dawn game target build from pinned sources. |
+| Rendering | Desktop OpenGL is the behavior baseline; Aurora/Metal renders the title, train/station flow, dialogue, populated inventory item icons, and representative outdoor-town scenes. |
+| Saves | Canonical GCI creation/reload, atomic replacement, rolling backups, isolated Dolphin GCI-folder interchange, and Simulator import/export have evidence. |
+| Game-data flow | Raw ISO/GCM validation, private retention, reimport/removal, and retained relaunch work in the mobile app. |
+| Input | Native touch, desktop keyboard, native mobile setup text, stabilized discrete submenu navigation, and SDL3 controller slot/reconnect reconciliation have focused test evidence. |
+| Packaging | The unsigned ARM64 iOS package is reproducible and audited to contain no game data, save, certificate, provisioning profile, or private key. |
+
+See the sections below and [TESTING.md](TESTING.md) for dated
+evidence and [PLAN.md](PLAN.md) for the remaining implementation plan.
+
 ## Confirmed
 
 - Retail image and nested reference repositories are local and untracked.

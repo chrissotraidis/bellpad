@@ -4,13 +4,41 @@ Last updated: 2026-08-06
 
 The repository now builds a playable macOS game-core bundle, native Aurora/Metal game targets for macOS, iOS Simulator, and ARM64 iOS devices, an audited unsigned IPA, Bellpad-owned Metal/touch integration shells, and pinned compatibility probes.
 
-For a new checkout, start with:
+## Get started
+
+You need:
+
+- an Apple Silicon Mac with Xcode and Command Line Tools;
+- Homebrew, Git, CMake, Ninja, ripgrep, and SDL2; and
+- your own legally obtained, supported GameCube data for Animal Crossing.
+
+Clone, validate the source release, and build the iOS Simulator app:
 
 ```sh
+git clone --recurse-submodules https://github.com/chrissotraidis/bellpad.git
+cd bellpad
 brew install cmake ninja ripgrep sdl2
 ./scripts/verify-release-candidate.sh
 ./scripts/build-aurora-game-ios-simulator.sh
 ```
+
+The game and Aurora are maintained in pinned submodules under `source/`.
+The first build also fetches hash-pinned third-party dependencies; it does not
+download game data. See [source maintenance](SOURCE_MAINTENANCE.md) for
+the exact fork pins, update procedure, source delivery, and rollback. Install the resulting
+`Bellpad.app` in one booted Simulator, launch it, and use Files to select your
+own supported raw ISO/GCM. Run iPhone and iPad Simulator sessions separately.
+
+For the native macOS baseline, run:
+
+```sh
+./scripts/build-playable-macos-app.sh
+```
+
+For the unsigned ARM64 device product, use
+`./scripts/build-aurora-game-ios-device.sh`; packaging is described
+below. A device build is not a generally installable
+download without your own signing and hardware validation.
 
 The verification command checks the maintained source pins and clean dependency
 worktrees, builds the native platform tests, and exercises controller reconnect,
@@ -323,3 +351,20 @@ Preview 3 (0.1.0/build 6) is the exact reviewed artifact from
 archive includes both maintained component trees and verifies offline with
 `python3 scripts/maintained-sources.py verify`; builds still require Xcode and
 external pinned dependencies. See the release for the exact IPA/source checksums.
+
+## Project map
+
+| Path | Purpose |
+|---|---|
+| [`scripts/verify-release-candidate.sh`](../scripts/verify-release-candidate.sh) | Source-release audit: tracked content, maintained pins, tests, shell syntax, and whitespace. |
+| [`scripts/build-playable-macos-app.sh`](../scripts/build-playable-macos-app.sh) | Native Apple Silicon macOS game baseline. |
+| [`scripts/build-aurora-game-ios-simulator.sh`](../scripts/build-aurora-game-ios-simulator.sh) | Native iPhone/iPad Simulator product build. |
+| [`scripts/build-aurora-game-ios-device.sh`](../scripts/build-aurora-game-ios-device.sh) | ARM64 iPhone/iPad device product build. |
+| [`scripts/package-unsigned-ipa.sh`](../scripts/package-unsigned-ipa.sh) | Reproducible unsigned IPA build and package audit. |
+| [`docs/BUILDING.md`](BUILDING.md) | Detailed build, product-path, signing, install, and packaging instructions. |
+| [`docs/TESTING.md`](TESTING.md) | Test matrix and dated runtime evidence. |
+| [`docs/TECH_DEBT.md`](TECH_DEBT.md) | Player-visible defects and physical-device acceptance gates. |
+| [`docs/LEGAL.md`](LEGAL.md) | Clean-room, data, branding, and licensing boundary. |
+
+Generated source trees, build directories, game data, extracted assets, saves,
+signed apps, packages, and credentials are ignored and must never be committed.
