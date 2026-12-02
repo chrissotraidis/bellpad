@@ -3,10 +3,10 @@ Bellpad repository licensing notice
 This repository is a mixed-license work. There is no single license covering
 every file.
 
-Original Bellpad integration code, Apple platform code, documentation, scripts,
-branding, and other original material are copyright their respective authors.
-No outbound license is granted for that material unless a file or contribution
-explicitly states otherwise.
+Original Bellpad integration code, Apple platform code, documentation and
+scripts written by Chris Sotraidis are released under the MIT License at the
+end of this file. Contributions by other authors keep their authors' terms
+unless they state otherwise.
 
 The reverse-engineered game core, PC compatibility code, compatibility
 libraries, and bundled third-party components retain their upstream licenses.
@@ -22,3 +22,27 @@ obtained supported retail data.
 
 The Bellpad name and original icon are not licensed for use as an endorsement
 of derived products.
+
+---
+
+MIT License
+
+Copyright (c) 2026 Chris Sotraidis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

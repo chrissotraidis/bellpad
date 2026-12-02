@@ -192,8 +192,8 @@ with your device, its OS version and the steps that led to it.
 
 ## License
 
-This repository is mixed-license and source-available. It does not grant a
-license to retail game data, extracted assets, trademarks, or material whose
+Bellpad's own code is released under the MIT License, and the repository stays
+mixed-license overall. It does not grant a license to retail game data, extracted assets, trademarks, or material whose
 rightsholders have not granted one. See [LICENSE](LICENSE) and
 [LEGAL.md](docs/LEGAL.md). This documentation is project policy, not legal
 advice.

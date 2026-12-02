@@ -58,8 +58,9 @@ yuv2rgb portions. Build and package audits require a byte-identical notice
 file.
 
 Bellpad's root `LICENSE` describes the repository's mixed-license boundary and
-does not invent an outbound license for original files whose authors have not
-provided one. “CC0” applies only to rights the contributors can waive; it does
+releases Chris Sotraidis's original Bellpad material under the MIT License.
+It does not invent a license for files whose other authors have not provided
+one. “CC0” applies only to rights the contributors can waive; it does
 not grant Nintendo assets, trademarks, patents, or other third-party rights.
 
 This document records project policy and provenance; it is not legal advice.
